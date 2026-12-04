@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UNBLUR AI - a simple browser-based image enhancer and text reader.">
+  <title>UNBLUR AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo">U<span>AI</span></div>
+      <div>
+        <h1>UNBLUR AI</h1>
+        <p class="subtitle">Enhance images. Read visible text.</p>
+      </div>
+    </header>
+
+    <section class="notice">
+      <strong>Important:</strong> This tool can improve ordinary blur, contrast and readability.
+      It cannot reliably restore text or details that have been deliberately pixelated, covered or removed.
+      AI text recognition can make mistakes, so always check the result.
+    </section>
+
+    <section class="panel">
+      <h2>1. Add a picture or video</h2>
+      <div class="upload-row">
+        <label class="file-button" for="fileInput">Choose image or video</label>
+        <input id="fileInput" type="file" accept="image/*,video/*">
+        <span id="fileName" class="muted">No file selected</span>
+      </div>
+      <p class="hint">Images: JPG, PNG, WEBP. Videos: MP4 or other formats supported by your browser.</p>
+      <div id="videoControls" class="video-controls hidden">
+        <label for="videoSeek">Choose a video frame</label>
+        <input id="videoSeek" type="range" min="0" max="100" value="0">
+        <span id="videoTime" class="muted">0:00</span>
+        <button id="captureFrame" class="secondary" type="button">Use this frame</button>
+      </div>
+      <video id="videoPreview" class="hidden" controls playsinline></video>
+    </section>
+
+    <section class="workspace">
+      <div class="panel preview-panel">
+        <div class="panel-title">
+          <h2>2. Preview</h2>
+          <span id="imageStatus" class="status">Waiting for an image</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="900" height="600"></canvas>
+          <div id="emptyState" class="empty-state">Your image will appear here</div>
+        </div>
+        <div class="button-row">
+          <button id="reset" class="secondary" type="button" disabled>Reset adjustments</button>
+          <button id="download" class="primary" type="button" disabled>Download enhanced image</button>
+        </div>
+      </div>
+
+      <aside class="panel controls-panel">
+        <h2>3. Improve the image</h2>
+        <div class="control">
+          <label for="brightness">Brightness <output id="brightnessValue">100%</output></label>
+          <input id="brightness" type="range" min="50" max="180" value="100">
+        </div>
+        <div class="control">
+          <label for="contrast">Contrast <output id="contrastValue">100%</output></label>
+          <input id="contrast" type="range" min="50" max="200" value="100">
+        </div>
+        <div class="control">
+          <label for="sharpness">Sharpen <output id="sharpnessValue">0</output></label>
+          <input id="sharpness" type="range" min="0" max="3" step="0.25" value="0">
+        </div>
+        <p class="hint">Try small changes first. Strong sharpening can create halos and make text harder to read.</p>
+        <hr>
+        <h2>4. Read text (OCR)</h2>
+        <button id="readText" class="primary full" type="button" disabled>Read visible text</button>
+        <p id="ocrStatus" class="hint" aria-live="polite">Text reading has not started.</p>
+        <textarea id="ocrOutput" rows="7" placeholder="Recognised text will appear here..." readonly></textarea>
+        <button id="copyText" class="secondary full" type="button" disabled>Copy recognised text</button>
+      </aside>
+    </section>
+
+    <footer>
+      <p>Privacy: processing happens in your browser. The OCR library is loaded from a public CDN when you use text reading. Your image is not uploaded to an UNBLUR AI server.</p>
+      <p>UNBLUR AI • Beginner edition</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
